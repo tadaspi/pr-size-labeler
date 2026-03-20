@@ -1,0 +1,41 @@
+name: 'PR Size Labeler & Review Time'
+description: 'Automatically labels PRs by size (XS/S/M/L/XL) and estimates review time. Helps teams prioritize code reviews.'
+author: 'tadaspi'
+
+branding:
+  icon: 'tag'
+  color: 'blue'
+
+inputs:
+  github-token:
+    description: 'GitHub token for labeling and commenting'
+    required: false
+    default: ${{ github.token }}
+  xs-max:
+    description: 'Maximum lines changed for XS label'
+    required: false
+    default: '10'
+  s-max:
+    description: 'Maximum lines changed for S label'
+    required: false
+    default: '50'
+  m-max:
+    description: 'Maximum lines changed for M label'
+    required: false
+    default: '200'
+  l-max:
+    description: 'Maximum lines changed for L label'
+    required: false
+    default: '500'
+  add-comment:
+    description: 'Add a review time estimate comment to the PR'
+    required: false
+    default: 'true'
+  label-prefix:
+    description: 'Prefix for size labels (e.g., "size/" produces "size/XS")'
+    required: false
+    default: 'size/'
+
+runs:
+  using: 'node20'
+  main: 'dist/index.js'

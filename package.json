@@ -1,0 +1,20 @@
+{
+  "name": "pr-size-labeler",
+  "version": "1.0.0",
+  "description": "Automatically labels PRs by size (XS/S/M/L/XL) and estimates review time",
+  "main": "index.js",
+  "scripts": {
+    "build": "ncc build index.js -o dist",
+    "prepare": "ncc build index.js -o dist"
+  },
+  "keywords": ["github-actions", "pull-request", "labeler", "code-review", "pr-size"],
+  "author": "tadaspi",
+  "license": "MIT",
+  "dependencies": {
+    "@actions/core": "^1.10.1",
+    "@actions/github": "^6.0.0"
+  },
+  "devDependencies": {
+    "@vercel/ncc": "^0.38.1"
+  }
+}
